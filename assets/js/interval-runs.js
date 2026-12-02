@@ -1,4 +1,5 @@
 import { sessions } from './interval-sessions.js?v=20261126';
+import { formatRunDate } from './mobile-cards.js?v=6dc282fa8e81';
 const seconds = value => value.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
 const clock = value => `${Math.floor(value / 60)}:${String(Math.round(value % 60)).padStart(2,'0')}`;
 function sessionCard(session) {
@@ -27,7 +28,7 @@ const weighted = column => {
 return `
     <details class="ir-session" id="interval-${session.date}">
       <summary>
-        <div class="ir-date"><span class="ir-label">日期</span><time datetime="${session.date}">${session.date.replaceAll('-', '/')}</time><span class="ir-session-tag">${label} × ${reps.length} 組</span></div>
+        <div class="ir-date"><span class="ir-label">日期</span><time datetime="${session.date}">${formatRunDate(session.date.replaceAll('-', '/'))}</time><span class="ir-session-tag">${label} × ${reps.length} 組</span></div>
         <div><span class="ir-label">平均配速</span><strong>${session.estimated ? '約 ' : ''}${clock(Math.round(totalTime / totalDistance))}</strong><span class="ir-unit"> /km</span></div>
         <div><span class="ir-label">組間休息</span><strong>${session.rest}</strong><span class="ir-unit"> ${session.restUnit}</span></div>
         <div><span class="ir-label">平均心率</span><strong>${weighted(2)}</strong><span class="ir-unit"> bpm</span></div>
