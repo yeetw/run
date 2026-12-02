@@ -1,5 +1,5 @@
 import { sessions } from './interval-sessions.js?v=20261126';
-import { formatRunDate } from './mobile-cards.js?v=6dc282fa8e81';
+import { formatRunDate } from './mobile-cards.js?v=478e346f82b2';
 const seconds = value => value.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
 const clock = value => `${Math.floor(value / 60)}:${String(Math.round(value % 60)).padStart(2,'0')}`;
 function sessionCard(session) {

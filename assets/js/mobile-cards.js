@@ -61,7 +61,17 @@ export function formatRunDate(date) {
 }
 
 export function runCards(runs) {
-    mount('recent-runs-table',runs.map(r=>`<details class="record-card run-card"><summary><div class="record-heading"><time datetime="${escape(r.date)}">${escape(formatRunDate(r.date))}</time><strong>${escape(distance(r.distance))}</strong></div><div class="record-meta">${escape(r.pace)} /km <span>·</span> ${escape(r.duration)}</div><span class="expand-hint">詳細數據</span></summary><dl class="record-metrics">${metric('起跑時間',r.time)}${metric('平均心率',r.heartRate)}${metric('平均步頻',r.cadence)}</dl></details>`).join(''));
+    mount('recent-runs-table', runs.map(run => {
+        const heartRate = run.heartRate && run.heartRate !== '-' ? `${run.heartRate} bpm` : '—';
+        return `<details class="record-card run-card">
+            <summary>
+                <div class="record-heading"><time datetime="${escape(run.date)}">${escape(formatRunDate(run.date))}</time><strong>${escape(distance(run.distance))}</strong></div>
+                <div class="record-meta">${escape(run.pace)} /km <span>·</span> ${escape(heartRate)}</div>
+                <span class="expand-hint">詳細數據</span>
+            </summary>
+            <dl class="record-metrics">${metric('起跑時間', run.time)}${metric('跑步時間', run.duration)}${metric('平均步頻', run.cadence)}</dl>
+        </details>`;
+    }).join(''));
 }
 function splitList(splits = []) {
     if (!splits.length) return '<p class="record-meta">尚無分段資料</p>';
