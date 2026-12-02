@@ -53,8 +53,15 @@ export function weeklyCards(weeks, mobileLimit = weeks.length) {
             </div><div class="week-days">${dayCards}</div></article>`;
     }).join(''));
 }
+export function formatRunDate(date) {
+    const isoDate = String(date ?? '').replaceAll('/', '-');
+    const day = new Date(`${isoDate}T00:00:00Z`).getUTCDay();
+    const weekday = '日一二三四五六'[day];
+    return weekday ? `${date}（${weekday}）` : date;
+}
+
 export function runCards(runs) {
-    mount('recent-runs-table',runs.map(r=>`<details class="record-card"><summary><div class="record-heading"><span>${escape(r.date)}</span><strong>${escape(distance(r.distance))}</strong></div><div class="record-meta">${escape(r.pace)} /km <span>·</span> ${escape(r.duration)}</div><span class="expand-hint">詳細數據</span></summary><dl class="record-metrics">${metric('起跑時間',r.time)}${metric('平均心率',r.heartRate)}${metric('平均步頻',r.cadence)}</dl></details>`).join(''));
+    mount('recent-runs-table',runs.map(r=>`<details class="record-card run-card"><summary><div class="record-heading"><time datetime="${escape(r.date)}">${escape(formatRunDate(r.date))}</time><strong>${escape(distance(r.distance))}</strong></div><div class="record-meta">${escape(r.pace)} /km <span>·</span> ${escape(r.duration)}</div><span class="expand-hint">詳細數據</span></summary><dl class="record-metrics">${metric('起跑時間',r.time)}${metric('平均心率',r.heartRate)}${metric('平均步頻',r.cadence)}</dl></details>`).join(''));
 }
 function splitList(splits = []) {
     if (!splits.length) return '<p class="record-meta">尚無分段資料</p>';
@@ -82,7 +89,7 @@ function splitList(splits = []) {
 }
 export function raceCards(races) {
     mount('achievements-table', races.map(r => `<details class="record-card race-card"><summary>
-        <div class="record-meta">${escape(r.date)} <span>·</span> 第 ${escape(r.no)} 場</div>
+        <div class="record-meta">${escape(formatRunDate(r.date))} <span>·</span> 第 ${escape(r.no)} 場</div>
         <h3>${escape(r.race)}</h3>
         <div class="race-primary">
             <div><span>距離</span><strong>${escape(r.distance)}<small> km</small></strong></div>

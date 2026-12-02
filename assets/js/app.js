@@ -1,5 +1,5 @@
 import { matchingMonthlyRuns, monthlyRunDescription } from './monthly-records.js';
-import { monthlyCards, weeklyCards, runCards, raceCards } from './mobile-cards.js';
+import { monthlyCards, weeklyCards, formatRunDate, runCards, raceCards } from './mobile-cards.js?v=6dc282fa8e81';
 import { prepareAchievementsForDisplay } from './achievements.js';
 import { parseDuration, summarizeRuns } from './run-summaries.js';
 
@@ -191,7 +191,10 @@ function updateRecentRuns(runs = [], limit = 5) {
     const displayRuns = limit > 0 ? runs.slice(0, limit) : runs;
     displayRuns.forEach(run => {
         const row = tbody.insertRow();
-        for (const value of [run.date, run.duration, run.distance, run.pace, run.heartRate, run.cadence]) {
+        const dateCell = row.insertCell();
+        dateCell.textContent = formatRunDate(run.date);
+        dateCell.dataset.sortValue = run.date;
+        for (const value of [run.duration, run.distance, run.pace, run.heartRate, run.cadence]) {
             row.insertCell().textContent = value ?? '-';
         }
     });

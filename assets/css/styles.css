@@ -524,6 +524,7 @@ body {
     .month-card:nth-child(4n+4) .distance-track > div { background: #d8d2e4; }
     .expand-hint { display: flex; justify-content: space-between; margin-top: 14px; font-size: 11px; color: #77828b; }
     .record-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid #eceef0; }
+    .run-card > .record-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .record-metrics dt, .day-details dt { color: #77828b; font-size: 11px; }
     .record-metrics dd, .day-details dd { margin: 4px 0 0; font-size: 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .week-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; margin-top: 20px; padding-bottom: 6px; }
