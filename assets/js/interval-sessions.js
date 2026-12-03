@@ -60,7 +60,14 @@ const november26Reps = [
  ['9:32','9:35',148,162,'2:03'],
  ['9:49','9:50',149,158,null]
 ];
+// December 3 screenshots: 1km work laps 4, 6, 8.
+const december3Reps = [
+ ['10:28','10:29',140,156,'2:04',{maxHeartRate:150, strideLength:0.61}],
+ ['10:37','10:39',144,154,'2:01',{maxHeartRate:153, strideLength:0.61}],
+ ['10:50','10:55',143,156,'2:00',{maxHeartRate:148, strideLength:0.59}]
+];
 export const sessions = [
+ {date:'2026-12-03', interval:1000, repDistances:[1.00,1.00,1.01], reps:december3Reps, estimated:false, rest:'2', restUnit:'min', note:'快跑採用原紀錄第 4、6、8 圈。最後一組後休息 2:00，再進入收操。'},
  {date:'2026-11-26', interval:1000, repDistances:[1.01,1.01,1.01,1.00], reps:november26Reps, estimated:false, rest:'2', restUnit:'min', note:'課表：跑 1 公里、休 2 分鐘。採用原紀錄第 3、5、7、9 圈；逐組配速、完成時間與組後休息保留實際紀錄，暖身與恢復不列入快跑合計。'},
  {date:'2026-11-12', interval:1000, repDistances:[1.01,1.00,1.00,1.01], reps:november12Reps, estimated:false, rest:'2', restUnit:'min'},
  {date:'2026-11-05', interval:1000, reps:november5Reps, estimated:false, rest:'2', restUnit:'min', note:'課表：跑 1 公里、休 2 分鐘。採用原紀錄第 3、5、7 圈（實測 1.01、1.00、1.01 km）。最後一組後休息 3:43，之後收操；不計入組間休息。'},

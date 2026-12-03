@@ -38,3 +38,20 @@
 .ir-session + .ir-session{margin-top:16px}
 
 .ir-pace-value{display:inline-block;padding:2px 4px;border-radius:4px}.ir-pace-best{background:#f6e8d5}.ir-pace-slowest{background:#e0e6ed}
+
+@media(min-width:769px){
+ .ir-table-extra-metrics th,.ir-table-extra-metrics td{padding-inline:8px}
+}
+@media(max-width:768px){
+ .ir-table-extra-metrics{table-layout:fixed;font-size:12px;line-height:1.5}
+ .ir-table-extra-metrics th,.ir-table-extra-metrics td{padding:8px 1px;text-align:center}
+ .ir-table-extra-metrics th:first-child{width:10%;text-align:center}
+ .ir-table-extra-metrics thead th{font-size:11px;white-space:normal}
+ .ir-table-extra-metrics .ir-desktop-label,.ir-table-extra-metrics .ir-rep-distance{display:none}
+ .ir-table-extra-metrics .ir-mobile-label{display:inline}
+ .ir-table-extra-metrics .ir-pace-value{padding-inline:1px}
+}
+@media(max-width:360px){
+ .ir-table-extra-metrics{font-size:11px}
+ .ir-table-extra-metrics :is(.ir-pace-column,.ir-time-column){width:13%}
+}

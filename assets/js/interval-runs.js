@@ -1,4 +1,4 @@
-import { sessions } from './interval-sessions.js?v=20261126';
+import { sessions } from './interval-sessions.js?v=20261203';
 import { formatRunDate } from './mobile-cards.js?v=478e346f82b2';
 const seconds = value => value.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
 const clock = value => `${Math.floor(value / 60)}:${String(Math.round(value % 60)).padStart(2,'0')}`;
@@ -8,6 +8,8 @@ function sessionCard(session) {
  const label = session.label ?? (interval === 1000 ? '1km' : `${interval}m`);
  const showDistance = Array.isArray(session.repDistances);
  const distanceTotal = showDistance ? session.repDistances.reduce((sum, km) => sum + km, 0) : null;
+ const showMaxHeartRate = reps.some(([, , , , , metrics]) => metrics?.maxHeartRate != null);
+ const showStrideLength = reps.some(([, , , , , metrics]) => metrics?.strideLength != null);
  const metricHighlight = (value, column) => {
    if (value == null) return '';
    const values = reps.map(r => r[column]).filter(v => v != null);
@@ -37,9 +39,39 @@ return `
       </summary>
       <div class="ir-detail">
         <div class="ir-detail-heading"><h3>${label} × ${reps.length} 組</h3><span>快跑合計 ${clock(totalTime)}${showDistance ? ` · ${distanceTotal.toFixed(2)} km` : ''} · 不含暖身與休息</span></div>
-        <div class="ir-table-scroll"><table class="ir-table"><caption class="ir-sr-only">${session.date}，${reps.length}組${label}間歇逐組數據</caption><thead><tr><th scope="col">組數</th>${showDistance ? '<th scope="col">距離 <small>km</small></th>' : ''}<th scope="col"><span class="ir-desktop-label">配速 /km</span><span class="ir-mobile-label">配速</span></th><th scope="col"><span class="ir-desktop-label">完成時間</span><span class="ir-mobile-label">時間</span></th><th scope="col"><span class="ir-desktop-label">平均心率 <small>bpm</small></span><span class="ir-mobile-label">心率</span></th><th scope="col"><span class="ir-desktop-label">步頻 <small>spm</small></span><span class="ir-mobile-label">步頻</span></th><th scope="col"><span class="ir-desktop-label">組後休息</span><span class="ir-mobile-label">休息</span></th><th scope="col" class="ir-comparison">配速比較</th></tr></thead><tbody>
-        ${reps.map((r,i) => `<tr><th scope="row">${String(i+1).padStart(2,'0')}<span class="ir-rep-distance">${label}</span></th>${showDistance ? `<td>${session.repDistances[i].toFixed(2)}</td>` : ''}<td class="ir-pace" title="${session.estimated ? '依截圖距離與時間估算' : '原始配速'}"><span class="ir-pace-value${seconds(r[0]) === fastestPace ? ' ir-pace-best' : seconds(r[0]) === slowestPace ? ' ir-pace-slowest' : ''}">${session.estimated ? '約 ' : ''}${r[0]}</span></td><td>${r[1]}</td><td><span class="ir-pace-value ${metricHighlight(r[2],2)}">${r[2] ?? '—'}</span></td><td><span class="ir-pace-value ${metricHighlight(r[3],3)}">${r[3]}</span></td><td class="ir-rest">${r[4] || '—'}</td><td class="ir-comparison"><span class="ir-pace-track${seconds(r[0]) === fastestPace ? ' ir-fastest' : ''}" role="img" aria-label="第 ${i+1} 組配速 ${r[0]} 每公里${seconds(r[0]) === fastestPace ? '，最快' : ''}"><span style="width:${paceWidth(r[0]).toFixed(2)}%"></span></span></td></tr>`).join('')}
-        </tbody></table></div>
+        <div class="ir-table-scroll">
+          <table class="ir-table${showMaxHeartRate || showStrideLength ? ' ir-table-extra-metrics' : ''}">
+            <caption class="ir-sr-only">${session.date}，${reps.length}組${label}間歇逐組數據</caption>
+            <thead><tr>
+              <th scope="col">組數</th>
+              ${showDistance ? '<th scope="col">距離 <small>km</small></th>' : ''}
+              <th scope="col" class="ir-pace-column"><span class="ir-desktop-label">配速 /km</span><span class="ir-mobile-label">配速</span></th>
+              <th scope="col" class="ir-time-column"><span class="ir-desktop-label">完成時間</span><span class="ir-mobile-label">時間</span></th>
+              <th scope="col"><span class="ir-desktop-label">平均心率 <small>bpm</small></span><span class="ir-mobile-label">${showMaxHeartRate ? '平均心率' : '心率'}</span></th>
+              ${showMaxHeartRate ? '<th scope="col">最高心率 <small class="ir-desktop-label">bpm</small></th>' : ''}
+              <th scope="col"><span class="ir-desktop-label">步頻 <small>spm</small></span><span class="ir-mobile-label">步頻</span></th>
+              ${showStrideLength ? '<th scope="col">步幅 <small>m</small></th>' : ''}
+              <th scope="col"><span class="ir-desktop-label">組後休息</span><span class="ir-mobile-label">休息</span></th>
+              <th scope="col" class="ir-comparison">配速比較</th>
+            </tr></thead>
+            <tbody>${reps.map(([pace, time, heartRate, cadence, rest, metrics], i) => {
+              const isFastest = seconds(pace) === fastestPace;
+              const paceClass = isFastest ? ' ir-pace-best' : seconds(pace) === slowestPace ? ' ir-pace-slowest' : '';
+              return `<tr>
+                <th scope="row">${String(i + 1).padStart(2, '0')}<span class="ir-rep-distance">${label}</span></th>
+                ${showDistance ? `<td>${session.repDistances[i].toFixed(2)}</td>` : ''}
+                <td class="ir-pace" title="${session.estimated ? '依截圖距離與時間估算' : '原始配速'}"><span class="ir-pace-value${paceClass}">${session.estimated ? '約 ' : ''}${pace}</span></td>
+                <td>${time}</td>
+                <td><span class="ir-pace-value ${metricHighlight(heartRate, 2)}">${heartRate ?? '—'}</span></td>
+                ${showMaxHeartRate ? `<td>${metrics?.maxHeartRate ?? '—'}</td>` : ''}
+                <td><span class="ir-pace-value ${metricHighlight(cadence, 3)}">${cadence}</span></td>
+                ${showStrideLength ? `<td>${metrics?.strideLength?.toFixed(2) ?? '—'}</td>` : ''}
+                <td class="ir-rest">${rest || '—'}</td>
+                <td class="ir-comparison"><span class="ir-pace-track${isFastest ? ' ir-fastest' : ''}" role="img" aria-label="第 ${i + 1} 組配速 ${pace} 每公里${isFastest ? '，最快' : ''}"><span style="width:${paceWidth(pace).toFixed(2)}%"></span></span></td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table>
+        </div>
         ${session.note ? `<p class="ir-note">${session.note}</p>` : ''}
         ${session.interval === '7min' ? '<p class="ir-note">課表：跑 7 分鐘、休 2 分鐘。採用原紀錄第 9、11、13、15 圈；完成時間與組後休息保留實際紀錄。</p>' : ''}
       </div>
