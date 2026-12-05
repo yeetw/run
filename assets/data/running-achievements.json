@@ -1,6 +1,29 @@
 {
-  "lastUpdated": "2026-11-22",
+  "lastUpdated": "2026-12-05",
   "achievements": [
+    {
+      "no": "13",
+      "race": "2026 第五屆台大土木盃",
+      "date": "2026/12/05",
+      "distance": "10.92",
+      "duration": "01:57:31",
+      "avgPace": "10:45",
+      "avgHeartRate": "141",
+      "avgCadence": "150",
+      "splits": [
+        { "km": "1", "pace": "11:07", "time": "00:11:07", "heartRate": "127", "cadence": "154" },
+        { "km": "2", "pace": "11:31", "time": "00:22:38", "heartRate": "127", "cadence": "152" },
+        { "km": "3", "pace": "11:41", "time": "00:34:19", "heartRate": "132", "cadence": "141" },
+        { "km": "4", "pace": "11:00", "time": "00:45:19", "heartRate": "135", "cadence": "154" },
+        { "km": "5", "pace": "11:38", "time": "00:56:57", "heartRate": "136", "cadence": "137" },
+        { "km": "6", "pace": "10:44", "time": "01:07:41", "heartRate": "145", "cadence": "148" },
+        { "km": "7", "pace": "10:30", "time": "01:18:11", "heartRate": "145", "cadence": "153" },
+        { "km": "8", "pace": "10:39", "time": "01:28:50", "heartRate": "147", "cadence": "154" },
+        { "km": "9", "pace": "10:14", "time": "01:39:04", "heartRate": "152", "cadence": "149" },
+        { "km": "10", "pace": "09:56", "time": "01:49:00", "heartRate": "158", "cadence": "154" },
+        { "km": "10.92", "pace": "09:13", "time": "01:57:31", "heartRate": "161", "cadence": "158" }
+      ]
+    },
     {
       "no": "12",
       "race": "2026 NS RUN 南山人壽半程馬拉松",
