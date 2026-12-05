@@ -83,6 +83,22 @@ function splitList(splits = []) {
     const valid = splits.map(s => paceSeconds(s.pace)).filter(n => Number.isFinite(n) && n > 0);
     const fastest = Math.min(...valid);
     const slowest = Math.max(...valid);
+    const metricRange = key => {
+        const values = splits.map(s => Number(s[key])).filter(n => Number.isFinite(n) && n > 0);
+        return { highest: Math.max(...values), lowest: Math.min(...values) };
+    };
+    const heartRateRange = metricRange('heartRate');
+    const cadenceRange = metricRange('cadence');
+    const markedValue = (value, highLabel, lowLabel) => {
+        const highlight = highLabel ? ' split-value-high' : lowLabel ? ' split-value-low' : '';
+        const label = highLabel || lowLabel;
+        return `<span class="split-value${highlight}">${escape(value)}</span>${label ? `<span class="split-value-label">${label}</span>` : ''}`;
+    };
+    const markedMetric = (value, { highest, lowest }) => {
+        const number = Number(value);
+        const valid = Number.isFinite(number) && number > 0;
+        return markedValue(value, valid && number === highest ? '最高' : '', valid && number === lowest ? '最低' : '');
+    };
     return `<section class="split-analysis" aria-label="每公里分段">
         <div class="split-heading"><h4>每公里分段</h4><span>配速 min/km · 橫條越長越快</span></div>
         <label class="split-toggle"><input type="checkbox"> 顯示心率與步頻</label>
@@ -92,16 +108,14 @@ function splitList(splits = []) {
             const validPace = Number.isFinite(pace) && pace > 0;
             const best = validPace && pace === fastest;
             const worst = validPace && !best && pace === slowest;
-            const paceClass = best ? ' split-pace-fastest' : worst ? ' split-pace-slowest' : '';
-            const paceLabel = best ? '最快' : worst ? '最慢' : '';
             const width = validPace ? (fastest === slowest ? 100 : 35 + (slowest - pace) / (slowest - fastest) * 65) : 0;
             return `<tr${best ? ' class="split-fastest"' : ''}>
                 <th scope="row">${escape(s.km)}</th>
                 <td><span class="split-bar" aria-hidden="true"><span style="width:${width}%"></span></span></td>
-                <td class="split-pace"><span class="split-pace-value${paceClass}">${escape(s.pace)}</span>${paceLabel ? `<span class="split-pace-label">${paceLabel}</span>` : ''}</td>
+                <td class="split-pace">${markedValue(s.pace, best ? '最快' : '', worst ? '最慢' : '')}</td>
                 <td>${escape(String(s.time ?? '—').replace(/^00:/, ''))}</td>
-                <td class="split-extra">${escape(s.heartRate)}</td>
-                <td class="split-extra">${escape(s.cadence)}</td>
+                <td class="split-extra">${markedMetric(s.heartRate, heartRateRange)}</td>
+                <td class="split-extra">${markedMetric(s.cadence, cadenceRange)}</td>
             </tr>`;
         }).join('')}
         </tbody></table></div>
