@@ -91,8 +91,18 @@ function splitList(splits = []) {
             const pace = paceSeconds(s.pace);
             const validPace = Number.isFinite(pace) && pace > 0;
             const best = validPace && pace === fastest;
+            const worst = validPace && !best && pace === slowest;
+            const paceClass = best ? ' split-pace-fastest' : worst ? ' split-pace-slowest' : '';
+            const paceLabel = best ? '最快' : worst ? '最慢' : '';
             const width = validPace ? (fastest === slowest ? 100 : 35 + (slowest - pace) / (slowest - fastest) * 65) : 0;
-            return `<tr${best ? ' class="split-fastest"' : ''}><th scope="row">${escape(s.km)}</th><td><span class="split-bar" aria-hidden="true"><span style="width:${width}%"></span></span></td><td class="split-pace">${escape(s.pace)}${best ? '<span class="split-best">最快</span>' : ''}</td><td>${escape(String(s.time ?? '—').replace(/^00:/, ''))}</td><td class="split-extra">${escape(s.heartRate)}</td><td class="split-extra">${escape(s.cadence)}</td></tr>`;
+            return `<tr${best ? ' class="split-fastest"' : ''}>
+                <th scope="row">${escape(s.km)}</th>
+                <td><span class="split-bar" aria-hidden="true"><span style="width:${width}%"></span></span></td>
+                <td class="split-pace"><span class="split-pace-value${paceClass}">${escape(s.pace)}</span>${paceLabel ? `<span class="split-pace-label">${paceLabel}</span>` : ''}</td>
+                <td>${escape(String(s.time ?? '—').replace(/^00:/, ''))}</td>
+                <td class="split-extra">${escape(s.heartRate)}</td>
+                <td class="split-extra">${escape(s.cadence)}</td>
+            </tr>`;
         }).join('')}
         </tbody></table></div>
     </section>`;
