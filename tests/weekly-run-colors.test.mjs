@@ -24,7 +24,8 @@ test('weekly cards identify interval dates without dayTypes on mobile and deskto
     assert.match(weeks[4], /week-session-tag"[^>]*>7 分鐘 × 4 組/);
     assert.match(weeks[0], /href="#interval-2026-11-03"/);
     assert.match(weeks[0], /href="#interval-2026-11-05"/);
-    assert.match(weeks[5], /2025\/11\/03/);
+    assert.match(weeks[0], /2026\/11\/05（四）<a class="week-session-tag"/);
+    assert.match(weeks[5], /2025\/11\/03（一）/);
     assert.doesNotMatch(weeks[5], /data-run-type="interval"|undefined bpm/);
     const css = fs.readFileSync(new URL('../assets/css/styles.css', import.meta.url), 'utf8');
     assert.match(css, /data-run-type="interval"\]\{--run-color:#E1B7A0\}/);

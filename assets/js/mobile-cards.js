@@ -36,7 +36,8 @@ export function weeklyCards(weeks, mobileLimit = weeks.length) {
             const session = intervalSessions.get(entry.date);
             const interval = session?.interval ?? 300;
             const sessionLabel = session ? `${session.label ?? (interval === 1000 ? '1km' : `${interval}m`)} × ${session.reps.length} 組` : '';
-            const dateDetails = `<div><dt>日期</dt><dd>${escape(entry.date.replaceAll('-', '/'))}${session ? `<a class="week-session-tag" href="${document.querySelector('#interval-run-content') ? '' : '/'}#interval-${session.date}">${escape(sessionLabel)}</a>` : ''}</dd></div>`;
+            const date = formatRunDate(entry.date.replaceAll('-', '/'));
+            const dateDetails = `<div><dt>日期</dt><dd>${escape(date)}${session ? `<a class="week-session-tag" href="${document.querySelector('#interval-run-content') ? '' : '/'}#interval-${session.date}">${escape(sessionLabel)}</a>` : ''}</dd></div>`;
             const type = session ? 'interval' : ['race','interval','group','easy'].includes(week.dayTypes?.[i]) ? week.dayTypes[i] : 'easy';
             const typeName = {race:'比賽',interval:'間歇跑',group:'團練／教練課',easy:'一般跑'}[type];
             const description = [distance(entry.distance), entry.pace, entry.heartRate].filter(value => value !== null).join(' / ');

@@ -1,5 +1,5 @@
 import { matchingMonthlyRuns, monthlyRunDescription } from './monthly-records.js';
-import { monthlyCards, weeklyCards, formatRunDate, runCards, raceCards } from './mobile-cards.js?v=e84353d7b43a';
+import { monthlyCards, weeklyCards, formatRunDate, runCards, raceCards } from './mobile-cards.js?v=79fa59689194';
 import { prepareAchievementsForDisplay } from './achievements.js';
 import { parseDuration, summarizeRuns } from './run-summaries.js';
 
