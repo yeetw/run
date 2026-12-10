@@ -68,7 +68,7 @@ const december3Reps = [
 ];
 // December 9 screenshots: complete 300m work laps 1, 3, 5, 7, 9, 11.
 const december9Reps = [
- ['8:43','2:48',171,160,'1:03',{maxHeartRate:178, strideLength:0.72}],
+ ['8:43','2:48',null,160,'1:03',{maxHeartRate:null, strideLength:0.72}],
  ['8:08','2:30',141,162,'1:02',{maxHeartRate:152, strideLength:0.76}],
  ['8:19','2:33',143,160,'1:02',{maxHeartRate:155, strideLength:0.75}],
  ['8:23','2:32',146,158,'1:13',{maxHeartRate:157, strideLength:0.76}],
@@ -76,7 +76,7 @@ const december9Reps = [
  ['8:10','2:30',145,159,'0:34',{maxHeartRate:157, strideLength:0.77}]
 ];
 export const sessions = [
- {date:'2026-12-09', interval:300, repDistances:[0.32,0.31,0.31,0.30,0.31,0.31], reps:december9Reps, estimated:false, rest:'1', restUnit:'min', note:'採用原紀錄第 1、3、5、7、9、11 圈。最後一組後休息 34 秒，再跑 120 公尺。'},
+ {date:'2026-12-09', interval:300, repDistances:[0.32,0.31,0.31,0.30,0.31,0.31], reps:december9Reps, estimated:false, rest:'1', restUnit:'min', note:'採用原紀錄第 1、3、5、7、9、11 圈。第 1 組心率讀值疑似異常，未納入平均心率。最後一組後休息 34 秒，再跑 120 公尺。'},
  {date:'2026-12-03', interval:1000, repDistances:[1.00,1.00,1.01], reps:december3Reps, estimated:false, rest:'2', restUnit:'min', note:'快跑採用原紀錄第 4、6、8 圈。最後一組後休息 2:00，再進入收操。'},
  {date:'2026-11-26', interval:1000, repDistances:[1.01,1.01,1.01,1.00], reps:november26Reps, estimated:false, rest:'2', restUnit:'min', note:'課表：跑 1 公里、休 2 分鐘。採用原紀錄第 3、5、7、9 圈；逐組配速、完成時間與組後休息保留實際紀錄，暖身與恢復不列入快跑合計。'},
  {date:'2026-11-12', interval:1000, repDistances:[1.01,1.00,1.00,1.01], reps:november12Reps, estimated:false, rest:'2', restUnit:'min'},

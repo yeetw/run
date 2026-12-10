@@ -1,5 +1,5 @@
-import { sessions } from './interval-sessions.js?v=20261209';
-import { formatRunDate } from './mobile-cards.js?v=9c01a86f05b1';
+import { sessions } from './interval-sessions.js?v=20261210';
+import { formatRunDate } from './mobile-cards.js?v=927bb6c6e8a3';
 const seconds = value => value.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
 const clock = value => `${Math.floor(value / 60)}:${String(Math.round(value % 60)).padStart(2,'0')}`;
 function sessionCard(session) {
@@ -62,8 +62,8 @@ return `
                 ${showDistance ? `<td>${session.repDistances[i].toFixed(2)}</td>` : ''}
                 <td class="ir-pace" title="${session.estimated ? '依截圖距離與時間估算' : '原始配速'}"><span class="ir-pace-value${paceClass}">${session.estimated ? '約 ' : ''}${pace}</span></td>
                 <td>${time}</td>
-                <td><span class="ir-pace-value ${metricHighlight(heartRate, 2)}">${heartRate ?? '—'}</span></td>
-                ${showMaxHeartRate ? `<td>${metrics?.maxHeartRate ?? '—'}</td>` : ''}
+                <td><span class="ir-pace-value ${metricHighlight(heartRate, 2)}">${heartRate ?? '-'}</span></td>
+                ${showMaxHeartRate ? `<td>${metrics?.maxHeartRate ?? '-'}</td>` : ''}
                 <td><span class="ir-pace-value ${metricHighlight(cadence, 3)}">${cadence}</span></td>
                 ${showStrideLength ? `<td>${metrics?.strideLength?.toFixed(2) ?? '—'}</td>` : ''}
                 <td class="ir-rest">${rest || '—'}</td>

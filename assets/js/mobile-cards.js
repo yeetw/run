@@ -1,4 +1,4 @@
-import { sessions } from './interval-sessions.js?v=20261209';
+import { sessions } from './interval-sessions.js?v=20261210';
 const intervalSessions = new Map(sessions.map(session => [session.date, session]));
 const escape = value => String(value ?? '—').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const metric = (label, value) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`;
