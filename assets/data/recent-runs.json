@@ -1,6 +1,16 @@
 {
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-15",
   "runs": [
+    {
+      "date": "2026-12-15",
+      "time": "15:45",
+      "duration": "01:26:31",
+      "distance": "8.05",
+      "pace": "10:45",
+      "heartRate": "137",
+      "cadence": "151",
+      "vdot": "-"
+    },
     {
       "date": "2026-12-12",
       "time": "14:31",
